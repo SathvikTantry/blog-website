@@ -25,7 +25,8 @@ Take a look around, explore the posts, and feel free to share your thoughts. The
 
 <% for(var i=0;i<blogs.length;i=i+1){ %>
     <ul>
-        <li><a href = "/blogname/<%= i %>"><%=blogs[i].blogName%></a></li>
+        <li><a href = "/blogname/<%= i %>"><%=blogs[i].blogName%></a>
+        <form action="/delete/<%= i %>" method="post"><input type="submit"  value="Delete"></form></li>
     </ul>
     <% } %>
 

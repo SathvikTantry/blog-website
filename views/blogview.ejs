@@ -1,17 +1,25 @@
+<% var i = Number(index) %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title><%= blogs[i].blogName %></title>
 </head>
 <body>
-    <% var i = Number(index) %>
     <h1><%= blogs[i].blogName %></h1>
     <p>
         <%= blogs[i].blogContent %>
-       
     </p>
+    <form action ="/edit/<%= i %>" method="get">
+        <input type="submit" value="Edit">
+    </form>
+    <% if(editing){ %>
+        <form action="/submit/<%= i %>" method="post">
+            <textarea name="blogContent" rows="5" cols="40" placeholder="Your thoughts..."><%= blogs[i].blogContent %></textarea>
+            <input type="submit" value="Submit">
+        </form>
+        <% } %>    
     
 </body>
 </html>

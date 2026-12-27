@@ -12,7 +12,7 @@ app.get("/",(req,res)=>{
 
 app.post("/create",(req,res)=>{
     const ans = {blogName: req.body.blogName, blogContent: req.body.blogContent};
-    blogs.push(ans);
+    if(ans.blogName.trim()) blogs.push(ans);
     res.redirect("/");
 });
 
@@ -36,9 +36,10 @@ app.get("/edit/:index",(req,res)=>{
 });
 
 app.post("/submit/:index",(req,res)=>{
-    
+    blogs[req.params.index].blogContent = req.body.newBlogContent;
+    res.redirect(`/blogname/${req.params.index}`);
 
-})
+});
 
 app.listen(port,()=>{
     console.log(`Server running on port ${port}`);

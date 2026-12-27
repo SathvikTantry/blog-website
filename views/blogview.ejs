@@ -16,7 +16,7 @@
     </form>
     <% if(editing){ %>
         <form action="/submit/<%= i %>" method="post">
-            <textarea name="blogContent" rows="5" cols="40" placeholder="Your thoughts..."><%= blogs[i].blogContent %></textarea>
+            <textarea name="newBlogContent" rows="5" cols="40" placeholder="Your thoughts..."><%= blogs[i].blogContent %></textarea>
             <input type="submit" value="Submit">
         </form>
         <% } %>    
